@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Name Shuffler</title>
+    <meta name="description" content="A premium web tool to randomly shuffle names and assign sequential order starting from 1, running entirely in your browser.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shuffle"></i>
+                </div>
+                <h1>Random Shuffler</h1>
+            </div>
+            <p class="subtitle">Quickly shuffle your lists and generate structured serial numbering</p>
+        </header>
+
+        <section class="workspace-grid">
+            <!-- Left Column: Input and Live List -->
+            <div class="glass-panel input-panel">
+                <h2 class="panel-title">
+                    <i data-lucide="user-plus"></i> Add Names
+                </h2>
+                
+                <form id="name-form" class="input-group">
+                    <input 
+                        type="text" 
+                        id="name-input" 
+                        placeholder="Type a name and press Enter..." 
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="btn btn-add" aria-label="Add name">
+                        <i data-lucide="plus"></i> Add
+                    </button>
+                </form>
+
+                <div class="list-header">
+                    <span class="count-badge"><span id="names-count">0</span> names added</span>
+                    <button type="button" id="btn-clear-all" class="btn-text">
+                        <i data-lucide="trash-2"></i> Clear All
+                    </button>
+                </div>
+
+                <div class="names-list-wrapper">
+                    <ul id="names-list" class="names-list">
+                        <li class="empty-state">
+                            <i data-lucide="users"></i>
+                            <p>No names added yet. Start by entering names above!</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="action-footer">
+                    <button type="button" id="btn-shuffle" class="btn btn-primary btn-large" disabled>
+                        <i data-lucide="dices"></i> Shuffle & Assign Numbers
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="glass-panel results-panel">
+                <h2 class="panel-title">
+                    <i data-lucide="list-ordered"></i> Shuffled Results
+                </h2>
+
+                <div class="list-header hidden" id="results-header">
+                    <span class="count-badge">Serialized order</span>
+                    <button type="button" id="btn-clear-results" class="btn-text">
+                        <i data-lucide="trash-2"></i> Clear Results
+                    </button>
+                </div>
+
+                <div class="results-list-wrapper">
+                    <div id="shuffle-animation-container" class="shuffle-animation-container hidden">
+                        <div class="shuffling-card">
+                            <div class="shuffling-icon-spinner">
+                                <i data-lucide="shuffle"></i>
+                            </div>
+                            <h3>Shuffling Names...</h3>
+                            <p>Generating random permutations and serial order</p>
+                        </div>
+                    </div>
+
+                    <ol id="results-list" class="results-list hidden">
+                        <!-- Shuffled names with sequential numbers will populate here -->
+                    </ol>
+
+                    <div id="results-empty-state" class="empty-state results-empty">
+                        <i data-lucide="sparkles"></i>
+                        <p>Fill in names and click Shuffle to see the serialized results here.</p>
+                    </div>
+                </div>
+
+                <div class="results-footer hidden" id="results-footer">
+                    <button type="button" id="btn-copy" class="btn btn-secondary">
+                        <i data-lucide="copy"></i> Copy List
+                    </button>
+                    <button type="button" id="btn-export-csv" class="btn btn-secondary">
+                        <i data-lucide="download"></i> Download CSV
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <a style="color: inherit; text-decoration: none;" href="https://linkedin.com/in/manishgupta7209" target="_blank">
+            Made with ♥️ by Manish Gupta
+            <i class="fa fa-linkedin-square"></i>
+        </a>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
